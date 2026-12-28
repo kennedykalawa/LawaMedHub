@@ -11,6 +11,7 @@ import { ReviewsManager } from './ReviewsManager.jsx';
 import { SupportManager } from './SupportManager.jsx';
 import { SystemHealth } from './SystemHealth.jsx';
 import { TeamManager } from './TeamManager.jsx';
+import { TipsManager } from './TipsManager.jsx';
 import { VisitorMonitor } from './VisitorMonitor.jsx';
 import './admin.css';
 
@@ -57,6 +58,7 @@ export function AdminDashboard({ admin, token, categories, onLogout, onCatalogCh
       )}
       {activeTab === 'discounts' && <DiscountManager token={token} />}
       {activeTab === 'reviews' && <ReviewsManager token={token} />}
+      {activeTab === 'tips' && <TipsManager token={token} />}
       {activeTab === 'team' && <TeamManager token={token} currentAdmin={admin} />}
       {activeTab === 'visitors' && <VisitorMonitor token={token} />}
       {activeTab === 'audit' && <AuditLogsPanel token={token} />}

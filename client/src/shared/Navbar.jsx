@@ -6,6 +6,7 @@ import './navbar.css';
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
   { id: 'shop', label: 'Shop' },
+  { id: 'tips', label: 'Did You Know' },
   { id: 'track', label: 'Track Order' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contacts' },

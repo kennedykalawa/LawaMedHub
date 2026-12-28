@@ -6,6 +6,7 @@ const ADMIN_TABS = [
   { id: 'categories', label: 'Categories' },
   { id: 'discounts', label: 'Discounts & Offers' },
   { id: 'reviews', label: 'Reviews' },
+  { id: 'tips', label: 'Health Tips' },
   { id: 'team', label: 'Team' },
   { id: 'visitors', label: 'Visitors' },
   { id: 'audit', label: 'Audit Logs' },

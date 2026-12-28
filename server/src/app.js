@@ -13,6 +13,7 @@ import { ordersRouter } from './features/orders/orders.routes.js';
 import { quotesRouter } from './features/quotes/quotes.routes.js';
 import { reviewsRouter } from './features/reviews/reviews.routes.js';
 import { supportRouter } from './features/support/support.routes.js';
+import { tipsRouter } from './features/tips/tips.routes.js';
 import { auditRouter } from './features/audit/audit.routes.js';
 import { systemRouter } from './features/system/system.routes.js';
 import { visitorsRouter } from './features/visitors/visitors.routes.js';
@@ -66,6 +67,7 @@ export function createApp() {
   app.use('/api/quotes', quotesRouter);
   app.use('/api/reviews', reviewsRouter);
   app.use('/api/support', supportRouter);
+  app.use('/api/tips', tipsRouter);
   app.use('/api/audit', auditRouter);
   app.use('/api/system', systemRouter);
   app.use('/api/visitors', visitorsRouter);

@@ -16,6 +16,7 @@ import { OrderPage } from './features/order/OrderPage.jsx';
 import { ProductModal } from './features/shop/ProductModal.jsx';
 import { ShopPage } from './features/shop/ShopPage.jsx';
 import { SupportPage } from './features/support/SupportPage.jsx';
+import { DidYouKnowPage } from './features/tips/DidYouKnowPage.jsx';
 import { TrackOrderPage } from './features/track/TrackOrderPage.jsx';
 
 const CART_KEY = 'lmh_cart_items';
@@ -117,6 +118,7 @@ export function App() {
         )}
 
         {activePage === 'about' && <AboutPage onShopClick={() => navigate('shop')} />}
+        {activePage === 'tips' && <DidYouKnowPage onShopClick={() => navigate('shop')} />}
         {activePage === 'contact' && <ContactPage />}
 
         {activePage === 'order' && (
