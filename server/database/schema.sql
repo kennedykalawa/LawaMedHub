@@ -68,3 +68,29 @@ CREATE TABLE IF NOT EXISTS discounts (
 CREATE SEQUENCE IF NOT EXISTS lmh_order_seq START 1001;
 CREATE SEQUENCE IF NOT EXISTS lmh_quote_seq START 1001;
 
+CREATE TABLE IF NOT EXISTS orders (
+  id SERIAL PRIMARY KEY,
+  order_number VARCHAR(24) NOT NULL UNIQUE,
+  tracking_token VARCHAR(48) NOT NULL UNIQUE,
+  order_type VARCHAR(20) NOT NULL DEFAULT 'STANDARD' CHECK (order_type IN ('STANDARD', 'BULK', 'WHATSAPP')),
+  status VARCHAR(30) NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'confirmed', 'invoiced', 'packed', 'in_transit', 'delivered', 'received', 'cancelled')),
+  customer_name VARCHAR(150) NOT NULL,
+  customer_phone VARCHAR(32) NOT NULL,
+  customer_email VARCHAR(150),
+  organization_name VARCHAR(150),
+  delivery_method VARCHAR(40) NOT NULL DEFAULT 'COURIER',
+  delivery_address TEXT NOT NULL,
+  delivery_notes TEXT,
+  subtotal NUMERIC(12, 2) NOT NULL,
+  discount_code VARCHAR(50),
+  discount_amount NUMERIC(12, 2) NOT NULL DEFAULT 0,
+  delivery_fee NUMERIC(12, 2) NOT NULL DEFAULT 0,
+  total_amount NUMERIC(12, 2) NOT NULL,
+  whatsapp_sent_at TIMESTAMPTZ NULL,
+  invoice_generated_at TIMESTAMPTZ NULL,
+  received_at TIMESTAMPTZ NULL,
+  deleted_at TIMESTAMPTZ NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
