@@ -7,6 +7,7 @@ export function AdminOrderRow({
   order,
   queueTab,
   token,
+  onInspect,
   onUpdateStatus,
   onInvoiceGenerated,
   onTrash,
@@ -41,6 +42,9 @@ export function AdminOrderRow({
         )}
 
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <button type="button" className="cat-pill" onClick={() => onInspect(order.id)}>
+            View Items
+          </button>
           {queueTab !== 'trash' && (
             <GenerateInvoiceButton
               orderId={order.id}
