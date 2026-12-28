@@ -4,6 +4,7 @@ import { env } from './shared/config/env.js';
 import { errorHandler, notFoundHandler } from './shared/middleware/error-handler.js';
 import { createRateLimiter } from './shared/middleware/rate-limit.js';
 import { securityGuard } from './shared/middleware/security-guard.js';
+import { authRouter } from './features/auth/auth.routes.js';
 import { systemRouter } from './features/system/system.routes.js';
 import { getSystemHealth } from './features/system/system.service.js';
 
@@ -46,6 +47,7 @@ export function createApp() {
     res.json(health);
   });
 
+  app.use('/api/auth', authRouter);
   app.use('/api/system', systemRouter);
 
   app.use(notFoundHandler);
