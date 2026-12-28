@@ -47,3 +47,10 @@ CREATE TABLE IF NOT EXISTS products (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS product_bulk_tiers (
+  id SERIAL PRIMARY KEY,
+  product_id INT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  min_qty INT NOT NULL,
+  unit_price NUMERIC(12, 2) NOT NULL
+);
+
