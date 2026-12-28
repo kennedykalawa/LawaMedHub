@@ -1,7 +1,13 @@
+import { env } from '../../shared/config/env.js';
+import { sendMail } from '../../shared/utils/mailer.js';
+import { buildSupportAlertEmail } from './support.email.js';
 import * as supportRepo from './support.repo.js';
 
 export async function createSupportTicket(payload, repo = supportRepo) {
-  return repo.insertTicket(payload);
+  const ticket = await repo.insertTicket(payload);
+  const mail = buildSupportAlertEmail(payload);
+  await sendMail({ to: env.sellerEmail, subject: mail.subject, text: mail.text }).catch(() => {});
+  return ticket;
 }
 
 export async function listAllTickets(repo = supportRepo) {
