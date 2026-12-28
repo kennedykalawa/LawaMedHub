@@ -1,5 +1,6 @@
 import { CertificationsGrid } from './CertificationsGrid.jsx';
 import { QualityStandards } from './QualityStandards.jsx';
+import { TeamStatsStrip } from './TeamStatsStrip.jsx';
 import './about.css';
 
 export function AboutPage({ onShopClick }) {
@@ -22,6 +23,7 @@ export function AboutPage({ onShopClick }) {
         </button>
       </section>
 
+      <TeamStatsStrip />
       <CertificationsGrid />
       <QualityStandards />
     </main>
