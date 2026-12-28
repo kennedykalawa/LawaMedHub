@@ -8,7 +8,8 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "test": "node --test src/*.test.js src/features/**/*.test.js src/shared/**/*.test.js",
-    "seed:admin": "node src/features/auth/seed-admin.js"
+    "seed:admin": "node src/features/auth/seed-admin.js",
+    "seed:sample": "node database/seed-sample-products.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
