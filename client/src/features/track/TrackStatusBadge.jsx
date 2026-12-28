@@ -1,3 +1,5 @@
+import { formatOrderStatusLabel } from './track-format.js';
+
 const STATUS_COLORS = {
   pending: { bg: 'rgba(217, 119, 6, 0.12)', color: '#b45309' },
   confirmed: { bg: 'rgba(29, 78, 216, 0.12)', color: '#1d4ed8' },
@@ -24,7 +26,7 @@ export function TrackStatusBadge({ status = 'pending' }) {
         color: style.color,
       }}
     >
-      {String(status).replace('_', ' ')}
+      {formatOrderStatusLabel(status)}
     </span>
   );
 }
