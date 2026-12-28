@@ -15,6 +15,7 @@ import { LandingPage } from './features/home/LandingPage.jsx';
 import { OrderPage } from './features/order/OrderPage.jsx';
 import { ProductModal } from './features/shop/ProductModal.jsx';
 import { ShopPage } from './features/shop/ShopPage.jsx';
+import { SupportPage } from './features/support/SupportPage.jsx';
 import { TrackOrderPage } from './features/track/TrackOrderPage.jsx';
 
 const CART_KEY = 'lmh_cart_items';
@@ -158,16 +159,7 @@ export function App() {
           )
         )}
 
-        {activePage === 'support' && (
-          <main style={{ maxWidth: '760px', margin: '48px auto', padding: '0 20px', textAlign: 'center' }}>
-            <div className="glass-surface" style={{ padding: '36px', borderRadius: 'var(--radius-lg)' }}>
-              <h2 style={{ textTransform: 'capitalize', marginBottom: '8px' }}>{activePage} Workspace</h2>
-              <p style={{ color: 'var(--text-secondary)' }}>
-                This section connects next in the checkout, tracking, support, and admin modules.
-              </p>
-            </div>
-          </main>
-        )}
+        {activePage === 'support' && <SupportPage />}
       </div>
 
       <Footer onNavigate={navigate} />
