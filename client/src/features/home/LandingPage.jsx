@@ -3,6 +3,7 @@ import { TrustStrip } from './TrustStrip.jsx';
 import { CategoriesShowcase } from './CategoriesShowcase.jsx';
 import { FeaturedProducts } from './FeaturedProducts.jsx';
 import { OffersBanner } from './OffersBanner.jsx';
+import { WhyLawaMedHub } from './WhyLawaMedHub.jsx';
 import './home.css';
 
 export function LandingPage({
@@ -27,6 +28,7 @@ export function LandingPage({
         onAddToCart={onAddToCart}
         onViewAll={() => onNavigate('shop')}
       />
+      <WhyLawaMedHub />
       <OffersBanner onBulkOrder={() => onNavigate('order')} />
     </main>
   );
