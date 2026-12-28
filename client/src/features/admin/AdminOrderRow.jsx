@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { ConfirmDialog } from '../../shared/ConfirmDialog.jsx';
 import { formatKsh } from '../../shared/storage.js';
 import { TrackStatusBadge } from '../track/TrackStatusBadge.jsx';
 import { GenerateInvoiceButton } from './GenerateInvoiceButton.jsx';
@@ -14,6 +16,8 @@ export function AdminOrderRow({
   onRestore,
   onPurge,
 }) {
+  const [confirmPurge, setConfirmPurge] = useState(false);
+
   return (
     <div className="admin-order-card">
       <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
@@ -65,7 +69,7 @@ export function AdminOrderRow({
                 type="button"
                 className="cat-pill"
                 style={{ color: 'var(--status-danger)' }}
-                onClick={() => onPurge(order.id)}
+                onClick={() => setConfirmPurge(true)}
               >
                 Delete Forever
               </button>
@@ -73,6 +77,18 @@ export function AdminOrderRow({
           )}
         </div>
       </div>
+
+      <ConfirmDialog
+        open={confirmPurge}
+        title={`Permanently delete ${order.order_number}?`}
+        message="This removes the order and its tracking history permanently."
+        confirmLabel="Delete Forever"
+        onCancel={() => setConfirmPurge(false)}
+        onConfirm={() => {
+          setConfirmPurge(false);
+          onPurge(order.id);
+        }}
+      />
     </div>
   );
 }
