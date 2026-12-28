@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { apiRequest } from '../../shared/api-client.js';
 import { LawaLogo } from '../../shared/LawaLogo.jsx';
 import { saveAdminSession } from './auth-storage.js';
+import { validateLoginInputs } from './login-validation.js';
 import './auth.css';
 
 export function LoginPage({ onSuccess }) {
@@ -12,6 +13,11 @@ export function LoginPage({ onSuccess }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const validationError = validateLoginInputs(username, password);
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
     setLoading(true);
     setError('');
     try {
