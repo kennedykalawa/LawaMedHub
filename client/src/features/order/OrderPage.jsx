@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { apiRequest } from '../../shared/api-client.js';
 import { saveOrderRef } from '../../shared/order-history.js';
 import { computeCartTotals } from '../cart/cart-pricing.js';
+import { BulkOrderNotice } from './BulkOrderNotice.jsx';
 import { CheckoutItemsSummary } from './CheckoutItemsSummary.jsx';
 import { DeliverySelector } from './DeliverySelector.jsx';
 import { estimateDeliveryFee } from './order-delivery.js';
+import { validateCheckoutForm } from './order-validation.js';
 import { OrderSuccessCard } from './OrderSuccessCard.jsx';
 import './order.css';
 
@@ -56,6 +58,11 @@ export function OrderPage({ cartItems = [], promo, onClearCart, onNavigateToTrac
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const validationErr = validateCheckoutForm(form);
+    if (validationErr) {
+      setError(validationErr);
+      return;
+    }
     setSubmitting(true);
     setError('');
     try {
@@ -105,6 +112,8 @@ export function OrderPage({ cartItems = [], promo, onClearCart, onNavigateToTrac
               <option value="BULK">Bulk Facility Order</option>
             </select>
           </div>
+
+          <BulkOrderNotice visible={form.orderType === 'BULK'} />
 
           <div className="field-group">
             <label htmlFor="ord-name">Full Name</label>
