@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { apiRequest } from '../../shared/api-client.js';
+import { normalizeProductFormPayload } from './admin-catalog-helpers.js';
+import { BulkTiersInput } from './BulkTiersInput.jsx';
 
 export function CatalogForm({ categories = [], token, onCreated }) {
   const [form, setForm] = useState({
@@ -16,6 +18,7 @@ export function CatalogForm({ categories = [], token, onCreated }) {
   });
   const [imageFile, setImageFile] = useState(null);
   const [specFile, setSpecFile] = useState(null);
+  const [bulkTiers, setBulkTiers] = useState([]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
@@ -40,17 +43,10 @@ export function CatalogForm({ categories = [], token, onCreated }) {
       const res = await apiRequest('/api/products', {
         method: 'POST',
         token,
-        body: {
-          ...form,
-          categoryId: form.categoryId || null,
-          price: Number(form.price),
-          discountPrice: form.discountPrice ? Number(form.discountPrice) : null,
-          stockQty: Number(form.stockQty || 0),
-          imageId,
-          specSheetId,
-        },
+        body: normalizeProductFormPayload(form, bulkTiers, imageId, specSheetId),
       });
       onCreated(res.product);
+      setBulkTiers([]);
       setForm({
         categoryId: '',
         sku: '',
@@ -97,6 +93,8 @@ export function CatalogForm({ categories = [], token, onCreated }) {
       </div>
 
       <textarea rows={2} className="field-input" placeholder="Equipment description & key clinical specs..." value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+
+      <BulkTiersInput tiers={bulkTiers} onChange={setBulkTiers} />
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center' }}>
         <label style={{ fontSize: '0.84rem' }}>
