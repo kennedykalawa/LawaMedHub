@@ -186,3 +186,10 @@ CREATE INDEX IF NOT EXISTS idx_reviews_product_id ON product_reviews(product_id)
 CREATE INDEX IF NOT EXISTS idx_audit_action ON audit_logs(action);
 CREATE INDEX IF NOT EXISTS idx_visitor_created ON visitor_events(created_at);
 
+INSERT INTO categories (name, slug, description) VALUES
+  ('Diagnostic Equipment', 'diagnostic-equipment', 'Patient monitors, pulse oximeters, thermometers, and ECG units'),
+  ('Surgical & Theatre', 'surgical-theatre', 'Autoclaves, surgical instruments, and theatre lighting'),
+  ('Laboratory & Reagents', 'laboratory-reagents', 'Centrifuges, microscopes, test kits, and cold-chain reagents'),
+  ('Hospital Furniture', 'hospital-furniture', 'Hospital beds, examination couches, trolleys, and IV stands'),
+  ('Consumables & PPE', 'consumables-ppe', 'Gloves, syringes, masks, dressings, and sterile disposables')
+ON CONFLICT (slug) DO NOTHING;
