@@ -3,9 +3,11 @@ import { clearAdminSession } from '../auth/auth-storage.js';
 import { AdminTabsBar } from './AdminTabsBar.jsx';
 import { AuditLogsPanel } from './AuditLogsPanel.jsx';
 import { CatalogManager } from './CatalogManager.jsx';
+import { CategoryManager } from './CategoryManager.jsx';
 import { DiscountManager } from './DiscountManager.jsx';
 import { OrdersManager } from './OrdersManager.jsx';
 import { ReviewsManager } from './ReviewsManager.jsx';
+import { TeamManager } from './TeamManager.jsx';
 import './admin.css';
 
 export function AdminDashboard({ admin, token, categories, onLogout, onCatalogChanged }) {
@@ -42,8 +44,12 @@ export function AdminDashboard({ admin, token, categories, onLogout, onCatalogCh
       {activeTab === 'catalog' && (
         <CatalogManager categories={categories} token={token} onCatalogChanged={onCatalogChanged} />
       )}
+      {activeTab === 'categories' && (
+        <CategoryManager categories={categories} token={token} onChanged={onCatalogChanged} />
+      )}
       {activeTab === 'discounts' && <DiscountManager token={token} />}
       {activeTab === 'reviews' && <ReviewsManager token={token} />}
+      {activeTab === 'team' && <TeamManager token={token} currentAdmin={admin} />}
       {activeTab === 'audit' && <AuditLogsPanel token={token} />}
     </main>
   );
