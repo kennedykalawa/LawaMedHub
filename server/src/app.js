@@ -8,6 +8,7 @@ import { authRouter } from './features/auth/auth.routes.js';
 import { imagesRouter } from './features/images/images.routes.js';
 import { categoriesRouter } from './features/categories/categories.routes.js';
 import { productsRouter } from './features/products/products.routes.js';
+import { discountsRouter } from './features/discounts/discounts.routes.js';
 import { systemRouter } from './features/system/system.routes.js';
 import { getSystemHealth } from './features/system/system.service.js';
 
@@ -54,6 +55,7 @@ export function createApp() {
   app.use('/api/images', imagesRouter);
   app.use('/api/categories', categoriesRouter);
   app.use('/api/products', productsRouter);
+  app.use('/api/discounts', discountsRouter);
   app.use('/api/system', systemRouter);
 
   app.use(notFoundHandler);
