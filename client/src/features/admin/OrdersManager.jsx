@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
 import { apiRequest } from '../../shared/api-client.js';
+import { filterAdminOrders } from './admin-filters.js';
+import { AdminOrderDetailModal } from './AdminOrderDetailModal.jsx';
 import { AdminOrderRow } from './AdminOrderRow.jsx';
 import { OrderQueueTabs } from './OrderQueueTabs.jsx';
 
 export function OrdersManager({ token }) {
   const [queueTab, setQueueTab] = useState('active');
   const [orders, setOrders] = useState([]);
+  const [search, setSearch] = useState('');
+  const [inspectId, setInspectId] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const loadOrders = async (tab = queueTab) => {
@@ -44,6 +48,8 @@ export function OrdersManager({ token }) {
     await apiRequest(`/api/orders/admin/${id}/purge`, { method: 'DELETE', token });
   };
 
+  const visibleOrders = filterAdminOrders(orders, search);
+
   return (
     <section className="admin-panel">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
@@ -51,18 +57,26 @@ export function OrdersManager({ token }) {
         <OrderQueueTabs activeQueue={queueTab} onChange={setQueueTab} />
       </div>
 
+      <input
+        className="field-input"
+        placeholder="Search by LMH code, customer name, or phone..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+
       {loading ? (
         <p style={{ color: 'var(--text-secondary)' }}>Loading orders...</p>
-      ) : orders.length === 0 ? (
-        <p style={{ color: 'var(--text-muted)' }}>No orders in {queueTab}.</p>
+      ) : visibleOrders.length === 0 ? (
+        <p style={{ color: 'var(--text-muted)' }}>No matching orders in {queueTab}.</p>
       ) : (
         <div style={{ display: 'grid', gap: '12px' }}>
-          {orders.map((order) => (
+          {visibleOrders.map((order) => (
             <AdminOrderRow
               key={order.id}
               order={order}
               queueTab={queueTab}
               token={token}
+              onInspect={setInspectId}
               onUpdateStatus={handleUpdateStatus}
               onInvoiceGenerated={(updated) => {
                 if (updated) {
@@ -76,6 +90,12 @@ export function OrdersManager({ token }) {
           ))}
         </div>
       )}
+
+      <AdminOrderDetailModal
+        orderId={inspectId}
+        token={token}
+        onClose={() => setInspectId(null)}
+      />
     </section>
   );
 }
