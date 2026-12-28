@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { apiRequest } from '../../shared/api-client.js';
 import { FilterBar } from './FilterBar.jsx';
 import { ProductGrid } from './ProductGrid.jsx';
+import { buildProductQuery, DEFAULT_SHOP_FILTERS } from './shop-filters.js';
 import './shop.css';
 
 export function ShopPage({
@@ -26,13 +27,9 @@ export function ShopPage({
   }, [initialCategory]);
 
   useEffect(() => {
-    const params = new URLSearchParams();
-    Object.entries(filters).forEach(([key, val]) => {
-      if (val !== '' && val !== undefined) params.set(key, val);
-    });
-
+    const query = buildProductQuery(filters);
     setLoading(true);
-    apiRequest(`/api/products?${params.toString()}`)
+    apiRequest(`/api/products?${query}`)
       .then((res) => setProducts(res.products || []))
       .catch(() => setProducts([]))
       .finally(() => setLoading(false));
@@ -53,6 +50,7 @@ export function ShopPage({
         loading={loading}
         onInspect={onInspectProduct}
         onAddToCart={onAddToCart}
+        onResetFilters={() => setFilters(DEFAULT_SHOP_FILTERS)}
       />
     </main>
   );
