@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 import { apiRequest } from '../../shared/api-client.js';
+import { AdminStatsBar } from './AdminStatsBar.jsx';
+import { CatalogEditModal } from './CatalogEditModal.jsx';
 import { CatalogForm } from './CatalogForm.jsx';
 import { CatalogTable } from './CatalogTable.jsx';
 
 export function CatalogManager({ categories = [], token, onCatalogChanged }) {
   const [products, setProducts] = useState([]);
+  const [editing, setEditing] = useState(null);
 
   const load = async () => {
     const res = await apiRequest('/api/products?includeInactive=true', { token });
@@ -24,6 +27,7 @@ export function CatalogManager({ categories = [], token, onCatalogChanged }) {
   return (
     <section className="admin-panel">
       <h2 style={{ fontSize: '1.2rem' }}>Equipment Catalog &amp; Offers</h2>
+      <AdminStatsBar products={products} categories={categories} />
       <CatalogForm
         categories={categories}
         token={token}
@@ -32,7 +36,16 @@ export function CatalogManager({ categories = [], token, onCatalogChanged }) {
           if (onCatalogChanged) onCatalogChanged();
         }}
       />
-      <CatalogTable products={products} onDelete={handleDelete} />
+      <CatalogTable products={products} onEdit={setEditing} onDelete={handleDelete} />
+      <CatalogEditModal
+        product={editing}
+        token={token}
+        onClose={() => setEditing(null)}
+        onSaved={() => {
+          load();
+          if (onCatalogChanged) onCatalogChanged();
+        }}
+      />
     </section>
   );
 }
