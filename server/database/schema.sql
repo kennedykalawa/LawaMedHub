@@ -19,3 +19,10 @@ CREATE TABLE IF NOT EXISTS categories (
   description TEXT
 );
 
+CREATE TABLE IF NOT EXISTS stored_images (
+  id VARCHAR(48) PRIMARY KEY,
+  mime_type VARCHAR(64) NOT NULL,
+  data BYTEA NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
