@@ -1,4 +1,5 @@
 import { CheckCircle2, MessageCircle, Truck } from '../../shared/icons.jsx';
+import { OrderWhatsappFallback } from './OrderWhatsappFallback.jsx';
 
 export function OrderSuccessCard({ result, onTrack }) {
   return (
@@ -26,6 +27,8 @@ export function OrderSuccessCard({ result, onTrack }) {
           <span>Track Order Live</span>
         </button>
       </div>
+
+      <OrderWhatsappFallback whatsappUrl={result.whatsappUrl} />
     </section>
   );
 }
