@@ -14,7 +14,7 @@ test('validateCreateAdminPayload enforces length rules', () => {
   assert.throws(() => validateCreateAdminPayload({ username: 'ab', password: '123' }), /min 3/);
   const valid = validateCreateAdminPayload({ username: 'NurseOps', password: 'password1' });
   assert.equal(valid.username, 'nurseops');
-  assert.equal(valid.role, 'admin');
+  assert.equal(valid.role, 'seller');
 });
 
 test('loginAdmin issues JWT for valid active admin and rejects bad password', async () => {
@@ -22,7 +22,7 @@ test('loginAdmin issues JWT for valid active admin and rejects bad password', as
   const fakeRepo = {
     async findAdminByUsername(username) {
       if (username !== 'admin') return null;
-      return { id: 1, username: 'admin', password_hash: passwordHash, role: 'super_admin', permissions: ['*'], is_active: true };
+      return { id: 1, username: 'admin', password_hash: passwordHash, role: 'admin', permissions: ['*'], is_active: true };
     },
   };
 

@@ -15,7 +15,7 @@ export function validateLoginPayload(body = {}) {
 export function validateCreateAdminPayload(body = {}) {
   const username = String(body.username || '').trim().toLowerCase();
   const password = String(body.password || '');
-  const role = body.role === 'super_admin' ? 'super_admin' : 'admin';
+  const role = body.role === 'admin' ? 'admin' : 'seller';
   const permissions = Array.isArray(body.permissions) ? body.permissions : [];
 
   if (username.length < 3 || password.length < 6) {

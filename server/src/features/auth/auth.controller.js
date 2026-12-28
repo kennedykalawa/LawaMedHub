@@ -31,8 +31,8 @@ export async function listTeam(_req, res, next) {
 
 export async function createTeamMember(req, res, next) {
   try {
-    if (req.admin.role !== 'super_admin') {
-      return res.status(403).json({ error: 'Only super_admin can create team accounts' });
+    if (req.admin.role !== 'admin') {
+      return res.status(403).json({ error: 'Only admin can create team accounts' });
     }
     const payload = validateCreateAdminPayload(req.body);
     const member = await authService.registerSubAdmin({
@@ -47,8 +47,8 @@ export async function createTeamMember(req, res, next) {
 
 export async function toggleTeamMember(req, res, next) {
   try {
-    if (req.admin.role !== 'super_admin') {
-      return res.status(403).json({ error: 'Only super_admin can update team accounts' });
+    if (req.admin.role !== 'admin') {
+      return res.status(403).json({ error: 'Only admin can update team accounts' });
     }
     const member = await authService.setAdminActiveStatus(req.params.id, req.body?.isActive);
     return res.json({ member });

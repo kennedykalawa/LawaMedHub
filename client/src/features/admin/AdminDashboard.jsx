@@ -27,7 +27,7 @@ export function AdminDashboard({ admin, token, categories, onLogout, onCatalogCh
           </span>
           <h1 style={{ fontSize: '1.5rem' }}>LawaMedHub Admin</h1>
           <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-            Signed in as <strong>{admin?.username || 'admin'}</strong> ({admin?.role || 'admin'})
+            Signed in as <strong>{admin?.username || 'seller'}</strong> ({admin?.role === 'admin' ? 'Admin' : 'Seller'})
           </span>
         </div>
 

@@ -40,7 +40,7 @@ export function LoginPage({ onSuccess }) {
         <div style={{ display: 'flex', justifyContent: 'center' }}>
           <LawaLogo size={42} />
         </div>
-        <h1 style={{ fontSize: '1.35rem', textAlign: 'center' }}>Seller Admin Sign In</h1>
+        <h1 style={{ fontSize: '1.35rem', textAlign: 'center' }}>Admin &amp; Seller Sign In</h1>
 
         <div className="field-group">
           <label htmlFor="adm-user">Username</label>

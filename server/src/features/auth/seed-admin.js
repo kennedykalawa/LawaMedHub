@@ -12,7 +12,7 @@ async function seedAdmin() {
 
   await pool.query(
     `INSERT INTO admins (username, password_hash, role, permissions)
-     VALUES ($1, $2, 'super_admin', '["*"]'::jsonb)
+     VALUES ($1, $2, 'admin', '["*"]'::jsonb)
      ON CONFLICT (username) DO NOTHING`,
     [username, hash]
   );
