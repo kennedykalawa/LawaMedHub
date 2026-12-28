@@ -1,0 +1,27 @@
+.support-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 20px 0;
+  display: grid;
+  gap: 24px;
+}
+
+.support-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.faq-card {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: 8px;
+}
+
+@media (max-width: 860px) {
+  .support-grid {
+    grid-template-columns: 1fr;
+  }
+}
