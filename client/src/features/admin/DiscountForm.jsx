@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { apiRequest } from '../../shared/api-client.js';
+import { validateDiscountDraft } from './admin-discount-helpers.js';
 
 export function DiscountForm({ token, onCreated }) {
   const [form, setForm] = useState({
@@ -12,6 +13,11 @@ export function DiscountForm({ token, onCreated }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const validationError = validateDiscountDraft(form);
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
     setError('');
     try {
       const res = await apiRequest('/api/discounts', {
