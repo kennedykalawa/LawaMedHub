@@ -161,3 +161,14 @@ CREATE TABLE IF NOT EXISTS audit_logs (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS visitor_events (
+  id BIGSERIAL PRIMARY KEY,
+  session_id VARCHAR(64) NULL,
+  ip_address VARCHAR(64) NULL,
+  user_agent VARCHAR(255) NULL,
+  page VARCHAR(64) NOT NULL,
+  action VARCHAR(64) NOT NULL,
+  details_json JSONB NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
