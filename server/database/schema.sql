@@ -54,3 +54,14 @@ CREATE TABLE IF NOT EXISTS product_bulk_tiers (
   unit_price NUMERIC(12, 2) NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS discounts (
+  id SERIAL PRIMARY KEY,
+  code VARCHAR(50) NOT NULL UNIQUE,
+  discount_type VARCHAR(20) NOT NULL CHECK (discount_type IN ('PERCENT', 'FIXED')),
+  value NUMERIC(10, 2) NOT NULL,
+  min_order_amount NUMERIC(12, 2) NOT NULL DEFAULT 0,
+  expires_at TIMESTAMPTZ NULL,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
