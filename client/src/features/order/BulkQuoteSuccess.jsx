@@ -10,7 +10,7 @@ export function BulkQuoteSuccess({ quote, onReset }) {
         formal proforma quote and contract terms shortly.
       </p>
       <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center' }}>
-        <a href="mailto:sales@lawamedhub.com" className="btn-secondary" style={{ textDecoration: 'none' }}>
+        <a href="mailto:lawamedhub@gmail.com" className="btn-secondary" style={{ textDecoration: 'none' }}>
           <Mail size={16} />
           <span>Email Contracts Desk</span>
         </a>

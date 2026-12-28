@@ -1,7 +1,7 @@
 import { MessageCircle } from '../../shared/icons.jsx';
 
 export function TrackHelpBox({ orderNumber }) {
-  const href = `https://wa.me/254700000000?text=${encodeURIComponent(
+  const href = `https://wa.me/254799290006?text=${encodeURIComponent(
     `Hello LawaMedHub, I need an update on order ${orderNumber}.`
   )}`;
 

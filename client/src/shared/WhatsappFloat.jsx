@@ -1,6 +1,6 @@
 import { MessageCircle } from './icons.jsx';
 
-export function WhatsappFloat({ phone = '254700000000' }) {
+export function WhatsappFloat({ phone = '254799290006' }) {
   const clean = String(phone).replace(/[^\d]/g, '');
   const href = `https://wa.me/${clean}?text=${encodeURIComponent(
     'Hello LawaMedHub Support, I would like assistance with medical supplies.'

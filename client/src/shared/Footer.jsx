@@ -9,8 +9,8 @@ export function Footer({ onNavigate }) {
         <div>
           <LawaLogo size={42} showWordmark />
           <p style={{ marginTop: '14px', color: '#cbd5e1', maxWidth: '340px', fontSize: '0.92rem' }}>
-            Trusted medical equipment, diagnostic devices, and clinical consumables for hospitals,
-            clinics, pharmacies, and laboratories.
+            Trusted medical equipment, diagnostic devices, and clinical consumables for medical
+            students, practitioners, clinics, pharmacies, and hospitals.
           </p>
         </div>
 
@@ -18,6 +18,7 @@ export function Footer({ onNavigate }) {
           <h4 className="footer-heading">Storefront</h4>
           <ul className="footer-link-list">
             <li><button type="button" className="footer-link-btn" onClick={() => onNavigate('shop')}>Shop Equipment</button></li>
+            <li><button type="button" className="footer-link-btn" onClick={() => onNavigate('tips')}>Did You Know?</button></li>
             <li><button type="button" className="footer-link-btn" onClick={() => onNavigate('track')}>Track Order</button></li>
             <li><button type="button" className="footer-link-btn" onClick={() => onNavigate('about')}>About Us</button></li>
           </ul>
@@ -36,13 +37,13 @@ export function Footer({ onNavigate }) {
           <h4 className="footer-heading">Reach Us</h4>
           <div style={{ display: 'grid', gap: '10px', fontSize: '0.9rem', color: '#cbd5e1' }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-              <Phone size={16} color="#22c55e" /> +254 700 000 000
+              <Phone size={16} color="#22c55e" /> 0799290006
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-              <Mail size={16} color="#22c55e" /> sales@lawamedhub.com
+              <Mail size={16} color="#22c55e" /> lawamedhub@gmail.com
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-              <MapPin size={16} color="#22c55e" /> Nairobi Medical Supply Hub
+              <MapPin size={16} color="#22c55e" /> Mobile Medical Supply Delivery
             </span>
           </div>
         </div>

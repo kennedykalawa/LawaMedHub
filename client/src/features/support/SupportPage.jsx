@@ -14,7 +14,7 @@ export function SupportPage() {
           <h1 style={{ fontSize: '2rem', marginTop: '4px' }}>LawaMedHub Help &amp; Technical Desk</h1>
         </div>
         <a
-          href="https://wa.me/254700000000?text=Hello%20LawaMedHub%20Support"
+          href="https://wa.me/254799290006?text=Hello%20LawaMedHub%20Support"
           target="_blank"
           rel="noreferrer"
           className="btn-secondary"

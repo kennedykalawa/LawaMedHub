@@ -15,5 +15,5 @@ export const env = {
   smtpPort: Number(process.env.SMTP_PORT || 587),
   smtpUser: process.env.SMTP_USER || '',
   smtpPass: process.env.SMTP_PASS || '',
-  sellerEmail: process.env.SELLER_EMAIL || 'sales@lawamedhub.com',
+  sellerEmail: process.env.SELLER_EMAIL || 'lawamedhub@gmail.com',
 };

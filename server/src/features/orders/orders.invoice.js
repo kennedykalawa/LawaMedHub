@@ -15,8 +15,8 @@ export function buildInvoiceGeneratorPayload({ order, items = [], logoDataUrl = 
   return {
     bizName: sellerInfo.bizName || 'LAWA MEDHUB',
     bizTagline: sellerInfo.bizTagline || 'Better Supplies. Better Care.',
-    bizPhone: sellerInfo.bizPhone || '+254 700 000 000',
-    bizEmail: sellerInfo.bizEmail || 'sales@lawamedhub.com',
+    bizPhone: sellerInfo.bizPhone || '0799290006',
+    bizEmail: sellerInfo.bizEmail || 'lawamedhub@gmail.com',
     bizPayment: sellerInfo.bizPayment || 'M-Pesa / Bank Transfer on Confirmation',
     currency: 'KSh',
     logoDataUrl,
