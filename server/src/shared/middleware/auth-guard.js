@@ -19,3 +19,15 @@ export function requireAuth(req, res, next) {
     return res.status(401).json({ error: 'Invalid or expired token' });
   }
 }
+
+/**
+ * Restricts a route to specific roles (e.g. 'admin' only).
+ */
+export function requireRole(...allowedRoles) {
+  return (req, res, next) => {
+    if (!req.admin || !allowedRoles.includes(req.admin.role)) {
+      return res.status(403).json({ error: 'Insufficient permissions for this action' });
+    }
+    return next();
+  };
+}

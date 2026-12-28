@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { requireAuth } from '../../shared/middleware/auth-guard.js';
+import { requireAuth, requireRole } from '../../shared/middleware/auth-guard.js';
 import * as adminController from './orders.admin.controller.js';
 import * as ordersController from './orders.controller.js';
 import * as invoiceController from './orders.invoice.controller.js';
@@ -12,7 +12,7 @@ ordersRouter.post('/admin/:id/invoice', requireAuth, invoiceController.generateI
 ordersRouter.patch('/admin/:id/status', requireAuth, adminController.updateStatus);
 ordersRouter.patch('/admin/:id/trash', requireAuth, adminController.trash);
 ordersRouter.patch('/admin/:id/restore', requireAuth, adminController.restore);
-ordersRouter.delete('/admin/:id/purge', requireAuth, adminController.purge);
+ordersRouter.delete('/admin/:id/purge', requireAuth, requireRole('admin'), adminController.purge);
 
 ordersRouter.post('/', ordersController.create);
 ordersRouter.get('/track/:orderNumber', ordersController.track);

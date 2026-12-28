@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { requireAuth } from '../../shared/middleware/auth-guard.js';
+import { requireAuth, requireRole } from '../../shared/middleware/auth-guard.js';
 import { createRateLimiter } from '../../shared/middleware/rate-limit.js';
 import * as authController from './auth.controller.js';
 
@@ -15,6 +15,6 @@ const loginLimiter = createRateLimiter({
 
 authRouter.post('/login', loginLimiter, authController.login);
 authRouter.get('/me', requireAuth, authController.me);
-authRouter.get('/team', requireAuth, authController.listTeam);
-authRouter.post('/team', requireAuth, authController.createTeamMember);
-authRouter.patch('/team/:id/active', requireAuth, authController.toggleTeamMember);
+authRouter.get('/team', requireAuth, requireRole('admin'), authController.listTeam);
+authRouter.post('/team', requireAuth, requireRole('admin'), authController.createTeamMember);
+authRouter.patch('/team/:id/active', requireAuth, requireRole('admin'), authController.toggleTeamMember);
