@@ -104,3 +104,12 @@ CREATE TABLE IF NOT EXISTS order_items (
   line_total NUMERIC(12, 2) NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS order_tracking_events (
+  id SERIAL PRIMARY KEY,
+  order_id INT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+  status VARCHAR(30) NOT NULL,
+  location VARCHAR(150),
+  note TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
