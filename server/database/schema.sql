@@ -150,3 +150,14 @@ CREATE TABLE IF NOT EXISTS product_reviews (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS audit_logs (
+  id SERIAL PRIMARY KEY,
+  actor_id INT NULL,
+  actor_username VARCHAR(64) NOT NULL,
+  action VARCHAR(64) NOT NULL,
+  target VARCHAR(128) NULL,
+  details_json JSONB NULL,
+  ip_address VARCHAR(64) NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
