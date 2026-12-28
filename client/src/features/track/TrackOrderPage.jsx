@@ -3,8 +3,12 @@ import { apiRequest } from '../../shared/api-client.js';
 import { getSavedOrderRefs } from '../../shared/order-history.js';
 import { formatKsh } from '../../shared/storage.js';
 import { ConfirmReceivedBox } from './ConfirmReceivedBox.jsx';
+import { DeliveryDetailsCard } from './DeliveryDetailsCard.jsx';
+import { OrderItemsPreview } from './OrderItemsPreview.jsx';
 import { PostReceiptReviewForm } from './PostReceiptReviewForm.jsx';
+import { TrackHelpBox } from './TrackHelpBox.jsx';
 import { TrackLookupForm } from './TrackLookupForm.jsx';
+import { TrackStatusBadge } from './TrackStatusBadge.jsx';
 import { TrackTimeline } from './TrackTimeline.jsx';
 import './track.css';
 
@@ -96,9 +100,12 @@ export function TrackOrderPage({ initialTrack }) {
       {trackingData && (
         <>
           <section className="track-card">
-            <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
               <div>
-                <h2 style={{ fontSize: '1.3rem' }}>{trackingData.order.order_number}</h2>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                  <h2 style={{ fontSize: '1.3rem' }}>{trackingData.order.order_number}</h2>
+                  <TrackStatusBadge status={trackingData.order.status} />
+                </div>
                 <span style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
                   {trackingData.order.customer_name} · {trackingData.order.delivery_method}
                 </span>
@@ -108,7 +115,11 @@ export function TrackOrderPage({ initialTrack }) {
               </strong>
             </div>
 
+            <DeliveryDetailsCard order={trackingData.order} />
+
             <TrackTimeline status={trackingData.order.status} events={trackingData.events} />
+
+            <OrderItemsPreview items={trackingData.items} />
 
             <ConfirmReceivedBox
               status={trackingData.order.status}
@@ -116,6 +127,8 @@ export function TrackOrderPage({ initialTrack }) {
               confirming={confirming}
               onConfirm={handleConfirmReceived}
             />
+
+            <TrackHelpBox orderNumber={trackingData.order.order_number} />
           </section>
 
           {trackingData.order.status === 'received' && (
