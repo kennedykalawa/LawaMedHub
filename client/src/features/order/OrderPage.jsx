@@ -3,6 +3,7 @@ import { apiRequest } from '../../shared/api-client.js';
 import { saveOrderRef } from '../../shared/order-history.js';
 import { computeCartTotals } from '../cart/cart-pricing.js';
 import { BulkOrderNotice } from './BulkOrderNotice.jsx';
+import { BulkQuoteForm } from './BulkQuoteForm.jsx';
 import { CheckoutItemsSummary } from './CheckoutItemsSummary.jsx';
 import { DeliverySelector } from './DeliverySelector.jsx';
 import { estimateDeliveryFee } from './order-delivery.js';
@@ -24,6 +25,7 @@ export function OrderPage({ cartItems = [], promo, onClearCart, onNavigateToTrac
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [placed, setPlaced] = useState(null);
+  const [mode, setMode] = useState(cartItems.length > 0 ? 'checkout' : 'rfq');
 
   const totals = computeCartTotals(cartItems, promo?.amount || 0);
   const deliveryFee = estimateDeliveryFee(form.deliveryMethod, totals.subtotal);
@@ -40,17 +42,43 @@ export function OrderPage({ cartItems = [], promo, onClearCart, onNavigateToTrac
     );
   }
 
+  if (mode === 'rfq') {
+    return (
+      <main className="order-page">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+          <div>
+            <span style={{ color: 'var(--brand-green-dark)', fontWeight: 700, fontSize: '0.88rem' }}>
+              BULK ORDERS &amp; CONTRACTS
+            </span>
+            <h1 style={{ fontSize: '2rem', marginTop: '4px' }}>Bulk Equipment Quote</h1>
+          </div>
+          {cartItems.length > 0 && (
+            <button type="button" className="btn-secondary" onClick={() => setMode('checkout')}>
+              Back to Cart Checkout ({cartItems.length})
+            </button>
+          )}
+        </div>
+        <BulkQuoteForm />
+      </main>
+    );
+  }
+
   if (cartItems.length === 0) {
     return (
       <main className="order-page">
         <div className="order-card glass-surface" style={{ textAlign: 'center', justifyItems: 'center' }}>
           <h2>Your Supply Cart is Empty</h2>
           <p style={{ color: 'var(--text-secondary)' }}>
-            Add medical equipment or consumables from the catalog before checking out.
+            Add medical equipment from the catalog or request a formal Bulk Quote for facility contracts.
           </p>
-          <button type="button" className="btn-primary" onClick={onGoShop}>
-            Browse Shop
-          </button>
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center' }}>
+            <button type="button" className="btn-primary" onClick={onGoShop}>
+              Browse Shop
+            </button>
+            <button type="button" className="btn-secondary" onClick={() => setMode('rfq')}>
+              Request Bulk Quote (RFQ)
+            </button>
+          </div>
         </div>
       </main>
     );
