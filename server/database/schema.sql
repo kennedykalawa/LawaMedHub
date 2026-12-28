@@ -113,3 +113,16 @@ CREATE TABLE IF NOT EXISTS order_tracking_events (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS bulk_quotes (
+  id SERIAL PRIMARY KEY,
+  quote_number VARCHAR(24) NOT NULL UNIQUE,
+  contact_name VARCHAR(150) NOT NULL,
+  organization_name VARCHAR(150),
+  email VARCHAR(150) NOT NULL,
+  phone VARCHAR(32) NOT NULL,
+  requested_items JSONB NOT NULL,
+  notes TEXT,
+  status VARCHAR(20) NOT NULL DEFAULT 'submitted' CHECK (status IN ('submitted', 'quoted', 'accepted', 'rejected')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
