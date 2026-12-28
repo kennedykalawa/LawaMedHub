@@ -94,3 +94,13 @@ CREATE TABLE IF NOT EXISTS orders (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS order_items (
+  id SERIAL PRIMARY KEY,
+  order_id INT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+  product_id INT REFERENCES products(id) ON DELETE SET NULL,
+  product_name VARCHAR(200) NOT NULL,
+  quantity INT NOT NULL,
+  unit_price NUMERIC(12, 2) NOT NULL,
+  line_total NUMERIC(12, 2) NOT NULL
+);
+
