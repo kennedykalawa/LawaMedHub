@@ -1,7 +1,16 @@
 import { Router } from 'express';
+import { requireAuth } from '../../shared/middleware/auth-guard.js';
+import * as adminController from './orders.admin.controller.js';
 import * as ordersController from './orders.controller.js';
 
 export const ordersRouter = Router();
+
+ordersRouter.get('/admin', requireAuth, adminController.listAdmin);
+ordersRouter.get('/admin/:id', requireAuth, adminController.getAdminDetails);
+ordersRouter.patch('/admin/:id/status', requireAuth, adminController.updateStatus);
+ordersRouter.patch('/admin/:id/trash', requireAuth, adminController.trash);
+ordersRouter.patch('/admin/:id/restore', requireAuth, adminController.restore);
+ordersRouter.delete('/admin/:id/purge', requireAuth, adminController.purge);
 
 ordersRouter.post('/', ordersController.create);
 ordersRouter.get('/track/:orderNumber', ordersController.track);
