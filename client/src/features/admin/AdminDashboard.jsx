@@ -6,8 +6,12 @@ import { CatalogManager } from './CatalogManager.jsx';
 import { CategoryManager } from './CategoryManager.jsx';
 import { DiscountManager } from './DiscountManager.jsx';
 import { OrdersManager } from './OrdersManager.jsx';
+import { QuoteManager } from './QuoteManager.jsx';
 import { ReviewsManager } from './ReviewsManager.jsx';
+import { SupportManager } from './SupportManager.jsx';
+import { SystemHealth } from './SystemHealth.jsx';
 import { TeamManager } from './TeamManager.jsx';
+import { VisitorMonitor } from './VisitorMonitor.jsx';
 import './admin.css';
 
 export function AdminDashboard({ admin, token, categories, onLogout, onCatalogChanged }) {
@@ -38,9 +42,13 @@ export function AdminDashboard({ admin, token, categories, onLogout, onCatalogCh
         </button>
       </section>
 
+      <SystemHealth />
+
       <AdminTabsBar activeTab={activeTab} onChange={setActiveTab} />
 
       {activeTab === 'orders' && <OrdersManager token={token} />}
+      {activeTab === 'quotes' && <QuoteManager token={token} />}
+      {activeTab === 'support' && <SupportManager token={token} />}
       {activeTab === 'catalog' && (
         <CatalogManager categories={categories} token={token} onCatalogChanged={onCatalogChanged} />
       )}
@@ -50,6 +58,7 @@ export function AdminDashboard({ admin, token, categories, onLogout, onCatalogCh
       {activeTab === 'discounts' && <DiscountManager token={token} />}
       {activeTab === 'reviews' && <ReviewsManager token={token} />}
       {activeTab === 'team' && <TeamManager token={token} currentAdmin={admin} />}
+      {activeTab === 'visitors' && <VisitorMonitor token={token} />}
       {activeTab === 'audit' && <AuditLogsPanel token={token} />}
     </main>
   );
