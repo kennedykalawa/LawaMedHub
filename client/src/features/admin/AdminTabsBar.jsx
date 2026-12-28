@@ -1,8 +1,10 @@
 const ADMIN_TABS = [
   { id: 'orders', label: 'Orders & Invoices' },
   { id: 'catalog', label: 'Catalog & Stock' },
+  { id: 'categories', label: 'Categories' },
   { id: 'discounts', label: 'Discounts & Offers' },
   { id: 'reviews', label: 'Reviews' },
+  { id: 'team', label: 'Team' },
   { id: 'audit', label: 'Audit Logs' },
 ];
 
