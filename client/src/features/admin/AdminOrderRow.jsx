@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ConfirmDialog } from '../../shared/ConfirmDialog.jsx';
 import { formatKsh } from '../../shared/storage.js';
 import { TrackStatusBadge } from '../track/TrackStatusBadge.jsx';
+import { buildBuyerWhatsappUrl } from './AdminOrderRow.helpers.js';
 import { GenerateInvoiceButton } from './GenerateInvoiceButton.jsx';
 import { OrderStatusSelect } from './OrderStatusSelect.jsx';
 
@@ -49,6 +50,15 @@ export function AdminOrderRow({
           <button type="button" className="cat-pill" onClick={() => onInspect(order.id)}>
             View Items
           </button>
+          <a
+            href={buildBuyerWhatsappUrl(order.customer_phone, order.order_number)}
+            target="_blank"
+            rel="noreferrer"
+            className="cat-pill"
+            style={{ textDecoration: 'none' }}
+          >
+            WhatsApp Buyer
+          </a>
           {queueTab !== 'trash' && (
             <GenerateInvoiceButton
               orderId={order.id}
