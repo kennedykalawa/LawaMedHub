@@ -1,0 +1,43 @@
+import { formatKsh } from '../../shared/storage.js';
+
+export function CatalogTable({ products = [], onDelete }) {
+  return (
+    <div style={{ overflowX: 'auto' }}>
+      <table className="admin-table">
+        <thead>
+          <tr>
+            <th>SKU</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Offer</th>
+            <th>Stock</th>
+            <th>Handling</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {products.map((p) => (
+            <tr key={p.id}>
+              <td><strong>{p.sku}</strong></td>
+              <td>{p.name}</td>
+              <td>{formatKsh(p.price)}</td>
+              <td>{p.discount_price ? formatKsh(p.discount_price) : '—'}</td>
+              <td>{p.stock_qty}</td>
+              <td>{p.handling_type}</td>
+              <td>
+                <button
+                  type="button"
+                  className="cat-pill"
+                  style={{ color: 'var(--status-danger)' }}
+                  onClick={() => onDelete(p.id)}
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
