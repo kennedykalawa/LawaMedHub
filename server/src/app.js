@@ -10,9 +10,12 @@ import { categoriesRouter } from './features/categories/categories.routes.js';
 import { productsRouter } from './features/products/products.routes.js';
 import { discountsRouter } from './features/discounts/discounts.routes.js';
 import { ordersRouter } from './features/orders/orders.routes.js';
+import { quotesRouter } from './features/quotes/quotes.routes.js';
 import { reviewsRouter } from './features/reviews/reviews.routes.js';
+import { supportRouter } from './features/support/support.routes.js';
 import { auditRouter } from './features/audit/audit.routes.js';
 import { systemRouter } from './features/system/system.routes.js';
+import { visitorsRouter } from './features/visitors/visitors.routes.js';
 import { getSystemHealth } from './features/system/system.service.js';
 
 /**
@@ -60,9 +63,12 @@ export function createApp() {
   app.use('/api/products', productsRouter);
   app.use('/api/discounts', discountsRouter);
   app.use('/api/orders', ordersRouter);
+  app.use('/api/quotes', quotesRouter);
   app.use('/api/reviews', reviewsRouter);
+  app.use('/api/support', supportRouter);
   app.use('/api/audit', auditRouter);
   app.use('/api/system', systemRouter);
+  app.use('/api/visitors', visitorsRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
