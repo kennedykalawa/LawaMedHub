@@ -10,6 +10,7 @@ import { categoriesRouter } from './features/categories/categories.routes.js';
 import { productsRouter } from './features/products/products.routes.js';
 import { discountsRouter } from './features/discounts/discounts.routes.js';
 import { reviewsRouter } from './features/reviews/reviews.routes.js';
+import { auditRouter } from './features/audit/audit.routes.js';
 import { systemRouter } from './features/system/system.routes.js';
 import { getSystemHealth } from './features/system/system.service.js';
 
@@ -58,6 +59,7 @@ export function createApp() {
   app.use('/api/products', productsRouter);
   app.use('/api/discounts', discountsRouter);
   app.use('/api/reviews', reviewsRouter);
+  app.use('/api/audit', auditRouter);
   app.use('/api/system', systemRouter);
 
   app.use(notFoundHandler);
