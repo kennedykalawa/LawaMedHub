@@ -9,8 +9,10 @@ import { AboutPage } from './features/about/AboutPage.jsx';
 import { CartDrawer } from './features/cart/CartDrawer.jsx';
 import { ContactPage } from './features/contact/ContactPage.jsx';
 import { LandingPage } from './features/home/LandingPage.jsx';
+import { OrderPage } from './features/order/OrderPage.jsx';
 import { ProductModal } from './features/shop/ProductModal.jsx';
 import { ShopPage } from './features/shop/ShopPage.jsx';
+import { TrackOrderPage } from './features/track/TrackOrderPage.jsx';
 
 const CART_KEY = 'lmh_cart_items';
 
@@ -18,6 +20,12 @@ export function App() {
   const [activePage, setActivePage] = useState(() => {
     const params = new URLSearchParams(window.location.search);
     return params.has('track') || params.has('code') ? 'track' : 'home';
+  });
+  const [initialTrack, setInitialTrack] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('track') || params.get('code') || '';
+    const token = params.get('token') || '';
+    return code ? { orderNumber: code.toUpperCase(), token } : null;
   });
   const [selectedCategory, setSelectedCategory] = useState('');
   const [categories, setCategories] = useState([]);
@@ -101,7 +109,25 @@ export function App() {
         {activePage === 'about' && <AboutPage onShopClick={() => navigate('shop')} />}
         {activePage === 'contact' && <ContactPage />}
 
-        {['order', 'track', 'support', 'admin'].includes(activePage) && (
+        {activePage === 'order' && (
+          <OrderPage
+            cartItems={cartItems}
+            promo={promo}
+            onClearCart={() => {
+              setCartItems([]);
+              setPromo({ code: '', amount: 0 });
+            }}
+            onNavigateToTrack={(orderNumber, token) => {
+              setInitialTrack({ orderNumber, token });
+              navigate('track');
+            }}
+            onGoShop={() => navigate('shop')}
+          />
+        )}
+
+        {activePage === 'track' && <TrackOrderPage initialTrack={initialTrack} />}
+
+        {['support', 'admin'].includes(activePage) && (
           <main style={{ maxWidth: '760px', margin: '48px auto', padding: '0 20px', textAlign: 'center' }}>
             <div className="glass-surface" style={{ padding: '36px', borderRadius: 'var(--radius-lg)' }}>
               <h2 style={{ textTransform: 'capitalize', marginBottom: '8px' }}>{activePage} Workspace</h2>
