@@ -8,6 +8,7 @@ import { OrderItemsPreview } from './OrderItemsPreview.jsx';
 import { PostReceiptReviewForm } from './PostReceiptReviewForm.jsx';
 import { TrackHelpBox } from './TrackHelpBox.jsx';
 import { TrackLookupForm } from './TrackLookupForm.jsx';
+import { TrackShareLink } from './TrackShareLink.jsx';
 import { TrackStatusBadge } from './TrackStatusBadge.jsx';
 import { TrackTimeline } from './TrackTimeline.jsx';
 import './track.css';
@@ -105,6 +106,10 @@ export function TrackOrderPage({ initialTrack }) {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                   <h2 style={{ fontSize: '1.3rem' }}>{trackingData.order.order_number}</h2>
                   <TrackStatusBadge status={trackingData.order.status} />
+                  <TrackShareLink
+                    orderNumber={trackingData.order.order_number}
+                    token={authCreds.token || trackingData.order.tracking_token}
+                  />
                 </div>
                 <span style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
                   {trackingData.order.customer_name} · {trackingData.order.delivery_method}
