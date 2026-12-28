@@ -180,3 +180,6 @@ CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status);
 CREATE INDEX IF NOT EXISTS idx_orders_deleted_at ON orders(deleted_at);
 CREATE INDEX IF NOT EXISTS idx_orders_created_at ON orders(created_at);
 
+CREATE INDEX IF NOT EXISTS idx_tracking_order_id ON order_tracking_events(order_id);
+CREATE INDEX IF NOT EXISTS idx_reviews_product_id ON product_reviews(product_id);
+
