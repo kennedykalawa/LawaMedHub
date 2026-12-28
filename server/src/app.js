@@ -6,6 +6,7 @@ import { createRateLimiter } from './shared/middleware/rate-limit.js';
 import { securityGuard } from './shared/middleware/security-guard.js';
 import { authRouter } from './features/auth/auth.routes.js';
 import { imagesRouter } from './features/images/images.routes.js';
+import { categoriesRouter } from './features/categories/categories.routes.js';
 import { systemRouter } from './features/system/system.routes.js';
 import { getSystemHealth } from './features/system/system.service.js';
 
@@ -50,6 +51,7 @@ export function createApp() {
 
   app.use('/api/auth', authRouter);
   app.use('/api/images', imagesRouter);
+  app.use('/api/categories', categoriesRouter);
   app.use('/api/system', systemRouter);
 
   app.use(notFoundHandler);
