@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: lawamedhub-server
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: lawamedhub-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: SELLER_WHATSAPP_PHONE
+        sync: false
+      - key: INVOICE_GENERATOR_URL
+        value: https://invoice-receipt-generator-taupe.vercel.app
+
+databases:
+  - name: lawamedhub-db
+    plan: free
