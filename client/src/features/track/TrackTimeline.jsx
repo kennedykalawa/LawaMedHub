@@ -1,3 +1,4 @@
+import { formatEventTime, formatOrderStatusLabel } from './track-format.js';
 import { getStepIndex, TRACK_FLOW_STEPS } from './track-steps.js';
 
 export function TrackTimeline({ status, events = [] }) {
@@ -20,11 +21,11 @@ export function TrackTimeline({ status, events = [] }) {
         {events.map((ev, idx) => (
           <div key={ev.id || idx} className="timeline-entry">
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
-              <strong style={{ textTransform: 'capitalize', fontSize: '0.9rem' }}>
-                {String(ev.status || '').replace('_', ' ')}
+              <strong style={{ fontSize: '0.9rem' }}>
+                {formatOrderStatusLabel(ev.status)}
               </strong>
               <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                {ev.created_at ? new Date(ev.created_at).toLocaleString() : ''}
+                {formatEventTime(ev.created_at)}
               </span>
             </div>
             {ev.location && (
