@@ -1,3 +1,14 @@
 -- LawaMedHub PostgreSQL Schema
 -- Safe to re-run (idempotent CREATE IF NOT EXISTS statements)
 
+CREATE TABLE IF NOT EXISTS admins (
+  id SERIAL PRIMARY KEY,
+  username VARCHAR(64) NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  role VARCHAR(20) NOT NULL DEFAULT 'admin' CHECK (role IN ('super_admin', 'admin')),
+  permissions JSONB NOT NULL DEFAULT '[]'::jsonb,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_by INT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
