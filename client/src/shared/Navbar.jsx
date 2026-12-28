@@ -6,11 +6,11 @@ import './navbar.css';
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
   { id: 'shop', label: 'Shop' },
-  { id: 'tips', label: 'Did You Know' },
   { id: 'track', label: 'Track Order' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contacts' },
   { id: 'support', label: 'Support' },
+  { id: 'tips', label: 'Did You Know' },
 ];
 
 export function Navbar({ activePage, onNavigate, cartCount, onOpenCart }) {
