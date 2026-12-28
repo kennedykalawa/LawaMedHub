@@ -13,8 +13,9 @@ export function HeroSection({ onShopClick, onBulkClick }) {
           <span className="brand-gradient-text">Better Supplies. Better Care.</span>
         </h1>
         <p className="hero-subtitle">
-          Source diagnostic monitors, theatre gear, laboratory reagents, and sterile consumables with
-          transparent bulk pricing, direct WhatsApp ordering, and live delivery tracking.
+          Built for medical students, practitioners, clinics, and hospitals. Source diagnostic
+          monitors, stethoscopes, lab reagents, and consumables with transparent bulk pricing,
+          direct WhatsApp ordering, and live delivery tracking.
         </p>
         <div className="hero-cta-row">
           <button type="button" className="btn-primary" onClick={onShopClick}>

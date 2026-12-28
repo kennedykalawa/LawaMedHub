@@ -194,7 +194,7 @@ export function OrderPage({ cartItems = [], promo, onClearCart, onNavigateToTrac
           />
 
           <div className="field-group">
-            <label htmlFor="ord-addr">Delivery Address / Pickup Note</label>
+            <label htmlFor="ord-addr">Delivery Location / Address</label>
             <textarea
               id="ord-addr"
               rows={2}

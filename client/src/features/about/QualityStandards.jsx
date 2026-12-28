@@ -5,10 +5,10 @@ export function QualityStandards() {
     <section className="standards-grid">
       <div className="cert-card">
         <Building2 size={24} color="var(--brand-blue)" />
-        <h3 style={{ marginTop: '10px', marginBottom: '6px' }}>Built for Clinics &amp; Hospitals</h3>
+        <h3 style={{ marginTop: '10px', marginBottom: '6px' }}>Built for Students, Practitioners &amp; Clinics</h3>
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
-          Whether ordering a single pulse oximeter or outfitting a full outpatient wing, LawaMedHub
-          combines instant e-commerce convenience with dedicated B2B contract support.
+          Whether you are a medical student buying your first stethoscope, a practicing clinician,
+          or a hospital outfitting a ward, LawaMedHub delivers mobile convenience with B2B contract support.
         </p>
       </div>
 

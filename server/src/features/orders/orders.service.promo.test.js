@@ -7,8 +7,8 @@ test('placeOrder applies validated promo code discount to totalAmount', async ()
     {
       customerName: 'Aga Khan Clinic',
       customerPhone: '0722000111',
-      deliveryMethod: 'PICKUP',
-      deliveryAddress: 'Nairobi Hub Pickup',
+      deliveryMethod: 'COURIER',
+      deliveryAddress: 'Ngong Road',
       discountCode: 'MED10',
       orderType: 'STANDARD',
       items: [{ productId: 1, quantity: 2 }],
@@ -51,5 +51,5 @@ test('placeOrder applies validated promo code discount to totalAmount', async ()
   );
 
   assert.equal(result.order.discountAmount, 400);
-  assert.equal(result.order.totalAmount, 3600);
+  assert.equal(result.order.totalAmount, 3950);
 });
