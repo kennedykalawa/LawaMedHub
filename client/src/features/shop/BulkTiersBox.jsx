@@ -20,7 +20,7 @@ export function BulkTiersBox({ tiers = [] }) {
           <span
             key={tier.id || tier.min_qty}
             style={{
-              background: '#ffffff',
+              background: 'var(--bg-muted)',
               padding: '4px 10px',
               borderRadius: 'var(--radius-pill)',
               fontSize: '0.82rem',

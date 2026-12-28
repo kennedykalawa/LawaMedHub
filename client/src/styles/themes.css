@@ -2,23 +2,23 @@
   /* Extracted from LawaMedHub transparent logo */
   --brand-green: #22c55e;
   --brand-green-dark: #16a34a;
-  --brand-teal: #0d9488;
-  --brand-blue: #1d4ed8;
-  --brand-blue-light: #3b82f6;
+  --brand-teal: #14b8a6;
+  --brand-blue: #3b82f6;
+  --brand-blue-light: #60a5fa;
 
-  /* Clinical surfaces */
-  --bg-page: #f4f9f8;
-  --bg-card: #ffffff;
-  --bg-muted: #e8f3f1;
-  --border-subtle: rgba(15, 23, 42, 0.09);
+  /* Sleek dark clinical surfaces */
+  --bg-page: #08101c;
+  --bg-card: #0f1b2d;
+  --bg-muted: #16253b;
+  --border-subtle: rgba(148, 163, 184, 0.18);
 
   /* Typography */
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
 
   /* Semantic states */
-  --status-success: #16a34a;
-  --status-warning: #d97706;
-  --status-danger: #dc2626;
+  --status-success: #4ade80;
+  --status-warning: #fbbf24;
+  --status-danger: #f87171;
 }

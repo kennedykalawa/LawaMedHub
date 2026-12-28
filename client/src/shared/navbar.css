@@ -94,7 +94,7 @@
     right: 20px;
     padding: 14px;
     border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(15, 27, 45, 0.96);
     backdrop-filter: var(--glass-blur);
     border: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-md);
