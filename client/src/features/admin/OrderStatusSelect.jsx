@@ -1,15 +1,5 @@
 import { useState } from 'react';
-
-const STATUSES = [
-  'pending',
-  'confirmed',
-  'invoiced',
-  'packed',
-  'in_transit',
-  'delivered',
-  'received',
-  'cancelled',
-];
+import { ORDER_STATUS_OPTIONS } from './OrderStatusSelect.helpers.js';
 
 export function OrderStatusSelect({ currentStatus, onUpdate }) {
   const [status, setStatus] = useState(currentStatus);
@@ -31,9 +21,9 @@ export function OrderStatusSelect({ currentStatus, onUpdate }) {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
       <select className="field-input" style={{ width: 'auto' }} value={status} onChange={(e) => setStatus(e.target.value)}>
-        {STATUSES.map((s) => (
-          <option key={s} value={s}>
-            {s.replace('_', ' ')}
+        {ORDER_STATUS_OPTIONS.map((opt) => (
+          <option key={opt.id} value={opt.id}>
+            {opt.label}
           </option>
         ))}
       </select>
