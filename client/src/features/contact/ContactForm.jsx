@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { apiRequest } from '../../shared/api-client.js';
+import { validateContactForm } from './contact-validation.js';
 
 export function ContactForm() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' });
@@ -8,6 +9,11 @@ export function ContactForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const errText = validateContactForm(form);
+    if (errText) {
+      setStatus({ type: 'err', text: errText });
+      return;
+    }
     setSending(true);
     setStatus({ type: '', text: '' });
     try {
