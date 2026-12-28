@@ -9,6 +9,7 @@ import { OrderStatusSelect } from './OrderStatusSelect.jsx';
 export function AdminOrderRow({
   order,
   queueTab,
+  role = 'seller',
   token,
   onInspect,
   onUpdateStatus,
@@ -75,14 +76,16 @@ export function AdminOrderRow({
               <button type="button" className="cat-pill" onClick={() => onRestore(order.id)}>
                 Restore
               </button>
-              <button
-                type="button"
-                className="cat-pill"
-                style={{ color: 'var(--status-danger)' }}
-                onClick={() => setConfirmPurge(true)}
-              >
-                Delete Forever
-              </button>
+              {role === 'admin' && (
+                <button
+                  type="button"
+                  className="cat-pill"
+                  style={{ color: 'var(--status-danger)' }}
+                  onClick={() => setConfirmPurge(true)}
+                >
+                  Delete Forever
+                </button>
+              )}
             </>
           )}
         </div>

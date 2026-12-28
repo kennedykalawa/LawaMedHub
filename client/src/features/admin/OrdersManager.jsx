@@ -5,7 +5,7 @@ import { AdminOrderDetailModal } from './AdminOrderDetailModal.jsx';
 import { AdminOrderRow } from './AdminOrderRow.jsx';
 import { OrderQueueTabs } from './OrderQueueTabs.jsx';
 
-export function OrdersManager({ token }) {
+export function OrdersManager({ token, role = 'seller' }) {
   const [queueTab, setQueueTab] = useState('active');
   const [orders, setOrders] = useState([]);
   const [search, setSearch] = useState('');
@@ -75,6 +75,7 @@ export function OrdersManager({ token }) {
               key={order.id}
               order={order}
               queueTab={queueTab}
+              role={role}
               token={token}
               onInspect={setInspectId}
               onUpdateStatus={handleUpdateStatus}

@@ -43,11 +43,11 @@ export function AdminDashboard({ admin, token, categories, onLogout, onCatalogCh
         </button>
       </section>
 
-      <SystemHealth />
+      {admin?.role === 'admin' && <SystemHealth />}
 
-      <AdminTabsBar activeTab={activeTab} onChange={setActiveTab} />
+      <AdminTabsBar activeTab={activeTab} role={admin?.role} onChange={setActiveTab} />
 
-      {activeTab === 'orders' && <OrdersManager token={token} />}
+      {activeTab === 'orders' && <OrdersManager token={token} role={admin?.role} />}
       {activeTab === 'quotes' && <QuoteManager token={token} />}
       {activeTab === 'support' && <SupportManager token={token} />}
       {activeTab === 'catalog' && (
@@ -59,9 +59,9 @@ export function AdminDashboard({ admin, token, categories, onLogout, onCatalogCh
       {activeTab === 'discounts' && <DiscountManager token={token} />}
       {activeTab === 'reviews' && <ReviewsManager token={token} />}
       {activeTab === 'tips' && <TipsManager token={token} />}
-      {activeTab === 'team' && <TeamManager token={token} currentAdmin={admin} />}
-      {activeTab === 'visitors' && <VisitorMonitor token={token} />}
-      {activeTab === 'audit' && <AuditLogsPanel token={token} />}
+      {admin?.role === 'admin' && activeTab === 'team' && <TeamManager token={token} currentAdmin={admin} />}
+      {admin?.role === 'admin' && activeTab === 'visitors' && <VisitorMonitor token={token} />}
+      {admin?.role === 'admin' && activeTab === 'audit' && <AuditLogsPanel token={token} />}
     </main>
   );
 }
