@@ -1,6 +1,7 @@
 import { getAssetUrl } from '../../shared/api-client.js';
 import { Package, ShoppingCart } from '../../shared/icons.jsx';
 import { formatKsh } from '../../shared/storage.js';
+import { DeliveryBadge } from './DeliveryBadge.jsx';
 
 export function ProductCard({ product, onInspect, onAddToCart }) {
   const hasOffer =
@@ -24,9 +25,12 @@ export function ProductCard({ product, onInspect, onAddToCart }) {
       </div>
 
       <div className="product-body">
-        <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--brand-teal)' }}>
-          {product.category_name || 'Medical Supply'} · {product.sku}
-        </span>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+          <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--brand-teal)' }}>
+            {product.category_name || 'Medical Supply'} · {product.sku}
+          </span>
+          <DeliveryBadge handlingType={product.handling_type} />
+        </div>
 
         <h3
           onClick={() => onInspect(product)}
