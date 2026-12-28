@@ -1,6 +1,6 @@
 import { formatKsh } from '../../shared/storage.js';
 
-export function CatalogTable({ products = [], onDelete }) {
+export function CatalogTable({ products = [], onEdit, onDelete }) {
   return (
     <div style={{ overflowX: 'auto' }}>
       <table className="admin-table">
@@ -24,7 +24,12 @@ export function CatalogTable({ products = [], onDelete }) {
               <td>{p.discount_price ? formatKsh(p.discount_price) : '—'}</td>
               <td>{p.stock_qty}</td>
               <td>{p.handling_type}</td>
-              <td>
+              <td style={{ display: 'flex', gap: '6px' }}>
+                {onEdit && (
+                  <button type="button" className="cat-pill" onClick={() => onEdit(p)}>
+                    Edit
+                  </button>
+                )}
                 <button
                   type="button"
                   className="cat-pill"
