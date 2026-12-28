@@ -1,0 +1,12 @@
+.auth-page {
+  max-width: 460px;
+  margin: 44px auto;
+  padding: 0 20px;
+}
+
+.auth-card {
+  padding: 30px;
+  border-radius: var(--radius-lg);
+  display: grid;
+  gap: 16px;
+}
