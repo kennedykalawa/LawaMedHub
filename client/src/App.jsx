@@ -6,6 +6,9 @@ import { readJsonStorage, writeJsonStorage } from './shared/storage.js';
 import { trackEvent } from './shared/tracker.js';
 import { WhatsappFloat } from './shared/WhatsappFloat.jsx';
 import { AboutPage } from './features/about/AboutPage.jsx';
+import { AdminDashboard } from './features/admin/AdminDashboard.jsx';
+import { getAdminToken, getStoredAdmin } from './features/auth/auth-storage.js';
+import { LoginPage } from './features/auth/LoginPage.jsx';
 import { CartDrawer } from './features/cart/CartDrawer.jsx';
 import { ContactPage } from './features/contact/ContactPage.jsx';
 import { LandingPage } from './features/home/LandingPage.jsx';
@@ -34,10 +37,16 @@ export function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [cartItems, setCartItems] = useState(() => readJsonStorage(CART_KEY, []));
   const [promo, setPromo] = useState({ code: '', amount: 0 });
+  const [adminToken, setAdminToken] = useState(() => getAdminToken());
+  const [adminUser, setAdminUser] = useState(() => getStoredAdmin());
 
-  useEffect(() => {
+  const refreshCatalog = () => {
     apiRequest('/api/categories').then((res) => setCategories(res.categories || [])).catch(() => {});
     apiRequest('/api/products').then((res) => setProducts(res.products || [])).catch(() => {});
+  };
+
+  useEffect(() => {
+    refreshCatalog();
   }, []);
 
   useEffect(() => {
@@ -127,7 +136,29 @@ export function App() {
 
         {activePage === 'track' && <TrackOrderPage initialTrack={initialTrack} />}
 
-        {['support', 'admin'].includes(activePage) && (
+        {activePage === 'admin' && (
+          adminToken ? (
+            <AdminDashboard
+              admin={adminUser}
+              token={adminToken}
+              categories={categories}
+              onLogout={() => {
+                setAdminToken('');
+                setAdminUser(null);
+              }}
+              onCatalogChanged={refreshCatalog}
+            />
+          ) : (
+            <LoginPage
+              onSuccess={(res) => {
+                setAdminToken(res.token);
+                setAdminUser(res.admin);
+              }}
+            />
+          )
+        )}
+
+        {activePage === 'support' && (
           <main style={{ maxWidth: '760px', margin: '48px auto', padding: '0 20px', textAlign: 'center' }}>
             <div className="glass-surface" style={{ padding: '36px', borderRadius: 'var(--radius-lg)' }}>
               <h2 style={{ textTransform: 'capitalize', marginBottom: '8px' }}>{activePage} Workspace</h2>
