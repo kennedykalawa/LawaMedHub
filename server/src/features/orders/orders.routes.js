@@ -8,8 +8,8 @@ import * as reportController from './orders.report.controller.js';
 export const ordersRouter = Router();
 
 ordersRouter.get('/admin', requireAuth, adminController.listAdmin);
-ordersRouter.get('/admin/sales-report', requireAuth, requireRole('admin'), reportController.getSalesReport);
-ordersRouter.get('/admin/sales-report/csv', requireAuth, requireRole('admin'), reportController.downloadSalesCsv);
+ordersRouter.get('/admin/sales-report', requireAuth, reportController.getSalesReport);
+ordersRouter.get('/admin/sales-report/csv', requireAuth, reportController.downloadSalesCsv);
 ordersRouter.get('/admin/:id', requireAuth, adminController.getAdminDetails);
 ordersRouter.post('/admin/:id/invoice', requireAuth, invoiceController.generateInvoicePayload);
 ordersRouter.patch('/admin/:id/status', requireAuth, adminController.updateStatus);

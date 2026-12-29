@@ -1,6 +1,6 @@
 const ADMIN_TABS = [
   { id: 'orders', label: 'Orders & Invoices', adminOnly: false },
-  { id: 'sales', label: 'Sales Report', adminOnly: true },
+  { id: 'sales', label: 'Sales Report', adminOnly: false },
   { id: 'quotes', label: 'Bulk Quotes', adminOnly: false },
   { id: 'support', label: 'Support Tickets', adminOnly: false },
   { id: 'catalog', label: 'Catalog & Stock', adminOnly: false },

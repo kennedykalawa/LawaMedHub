@@ -49,7 +49,7 @@ export function AdminDashboard({ admin, token, categories, onLogout, onCatalogCh
       <AdminTabsBar activeTab={activeTab} role={admin?.role} onChange={setActiveTab} />
 
       {activeTab === 'orders' && <OrdersManager token={token} role={admin?.role} />}
-      {admin?.role === 'admin' && activeTab === 'sales' && <SalesReportPanel token={token} />}
+      {activeTab === 'sales' && <SalesReportPanel token={token} />}
       {activeTab === 'quotes' && <QuoteManager token={token} />}
       {activeTab === 'support' && <SupportManager token={token} />}
       {activeTab === 'catalog' && (
