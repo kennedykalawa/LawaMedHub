@@ -8,6 +8,7 @@ import { DiscountManager } from './DiscountManager.jsx';
 import { OrdersManager } from './OrdersManager.jsx';
 import { QuoteManager } from './QuoteManager.jsx';
 import { ReviewsManager } from './ReviewsManager.jsx';
+import { SalesReportPanel } from './SalesReportPanel.jsx';
 import { SupportManager } from './SupportManager.jsx';
 import { SystemHealth } from './SystemHealth.jsx';
 import { TeamManager } from './TeamManager.jsx';
@@ -48,6 +49,7 @@ export function AdminDashboard({ admin, token, categories, onLogout, onCatalogCh
       <AdminTabsBar activeTab={activeTab} role={admin?.role} onChange={setActiveTab} />
 
       {activeTab === 'orders' && <OrdersManager token={token} role={admin?.role} />}
+      {admin?.role === 'admin' && activeTab === 'sales' && <SalesReportPanel token={token} />}
       {activeTab === 'quotes' && <QuoteManager token={token} />}
       {activeTab === 'support' && <SupportManager token={token} />}
       {activeTab === 'catalog' && (
