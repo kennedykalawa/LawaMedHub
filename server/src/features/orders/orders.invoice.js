@@ -2,7 +2,7 @@
  * Builds the exact JSON payload expected by Invoice-Receipt-Generator
  * using LawaMedHub branding, LMH-xxxx docNumber, and delivery details.
  */
-export function buildInvoiceGeneratorPayload({ order, items = [], logoDataUrl = '', sellerInfo = {} }) {
+export function buildInvoiceGeneratorPayload({ order, items = [], logoDataUrl = '', docType = 'Invoice', sellerInfo = {} }) {
   const deliveryLine = [
     order.delivery_method ? `Delivery: ${order.delivery_method}` : null,
     order.delivery_address ? `Address: ${order.delivery_address}` : null,
@@ -37,6 +37,6 @@ export function buildInvoiceGeneratorPayload({ order, items = [], logoDataUrl = 
       qty: Number(it.quantity || 1),
       price: Number(it.unit_price || 0),
     })),
-    docType: 'Invoice',
+    docType: docType === 'Receipt' ? 'Receipt' : 'Invoice',
   };
 }

@@ -5,7 +5,7 @@ import * as invoiceRepo from './orders.invoice.repo.js';
 import * as ordersRepo from './orders.repo.js';
 import * as trackingRepo from './orders.tracking.repo.js';
 
-export async function generateInvoicePayloadForAdmin(orderId, { logoDataUrl = '' } = {}, deps = {}) {
+export async function generateInvoicePayloadForAdmin(orderId, { logoDataUrl = '', docType = 'Invoice' } = {}, deps = {}) {
   const aRepo = deps.adminRepo || adminRepo;
   const oRepo = deps.ordersRepo || ordersRepo;
   const iRepo = deps.invoiceRepo || invoiceRepo;
@@ -31,6 +31,7 @@ export async function generateInvoicePayloadForAdmin(orderId, { logoDataUrl = ''
     order,
     items,
     logoDataUrl,
+    docType,
     sellerInfo: {
       bizPhone: env.sellerWhatsappPhone ? `+${env.sellerWhatsappPhone}` : '+254 700 000 000',
       bizEmail: env.sellerEmail,
