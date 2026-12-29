@@ -27,5 +27,8 @@ test('buildInvoiceGeneratorPayload maps LMH order, delivery, and logo without ta
   assert.equal(payload.shipping, 900);
   assert.equal(payload.discount, 250);
   assert.equal(payload.taxRate, '');
-  assert.match(payload.toDetail, /COLD_CHAIN/);
+  assert.equal(payload.deliveryMethod, 'COLD_CHAIN');
+  assert.equal(payload.toPhone, '0711000222');
+  assert.equal(payload.toEmail, 'mercy@kisumucare.org');
+  assert.equal(payload.toAddress, 'Kisumu Town');
 });
