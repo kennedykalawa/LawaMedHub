@@ -24,7 +24,11 @@ export function buildInvoiceGeneratorPayload({ order, items = [], logoDataUrl = 
     toName: order.organization_name
       ? `${order.organization_name} (${order.customer_name})`
       : order.customer_name,
-    toDetail: deliveryLine,
+    toPhone: order.customer_phone || '',
+    toEmail: order.customer_email || '',
+    toAddress: order.delivery_address || '',
+    deliveryMethod: order.delivery_method || '',
+    toDetail: '',
     docDate: new Date(order.created_at || Date.now()).toISOString().slice(0, 10),
     docNumber: order.order_number,
     shipping: Number(order.delivery_fee || 0),
