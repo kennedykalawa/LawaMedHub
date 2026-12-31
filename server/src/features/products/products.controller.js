@@ -55,3 +55,13 @@ export async function remove(req, res, next) {
     next(err);
   }
 }
+
+export async function lowStock(req, res, next) {
+  try {
+    const threshold = Math.max(0, Number.parseInt(req.query.threshold ?? 5, 10) || 5);
+    const products = await productsService.getLowStockAlerts(threshold);
+    res.json({ products });
+  } catch (err) {
+    next(err);
+  }
+}
