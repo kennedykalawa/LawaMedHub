@@ -1,4 +1,5 @@
 import { formatKsh } from '../../shared/storage.js';
+import { StockBadge } from './StockBadge.jsx';
 
 export function CatalogTable({ products = [], onEdit, onDelete }) {
   return (
@@ -17,13 +18,16 @@ export function CatalogTable({ products = [], onEdit, onDelete }) {
         </thead>
         <tbody>
           {products.map((p) => (
-            <tr key={p.id}>
-              <td><strong>{p.sku}</strong></td>
-              <td>{p.name}</td>
-              <td>{formatKsh(p.price)}</td>
-              <td>{p.discount_price ? formatKsh(p.discount_price) : '—'}</td>
-              <td>{p.stock_qty}</td>
-              <td>{p.handling_type}</td>
+              <tr key={p.id}>
+                <td><strong>{p.sku}</strong></td>
+                <td>{p.name}</td>
+                <td>{formatKsh(p.price)}</td>
+                <td>{p.discount_price ? formatKsh(p.discount_price) : '—'}</td>
+                <td>
+                  <span>{p.stock_qty}</span>{' '}
+                  <StockBadge stockQty={p.stock_qty} />
+                </td>
+                <td>{p.handling_type}</td>
               <td style={{ display: 'flex', gap: '6px' }}>
                 {onEdit && (
                   <button type="button" className="cat-pill" onClick={() => onEdit(p)}>
