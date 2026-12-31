@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
 import { apiRequest } from '../../shared/api-client.js';
+import { CompareBar } from './CompareBar.jsx';
+import { CompareModal } from './CompareModal.jsx';
+import { toggleCompareProduct } from './compare-helpers.js';
 import { FilterBar } from './FilterBar.jsx';
 import { ProductGrid } from './ProductGrid.jsx';
 import { buildProductQuery, DEFAULT_SHOP_FILTERS } from './shop-filters.js';
@@ -21,6 +24,8 @@ export function ShopPage({
   });
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [compareItems, setCompareItems] = useState([]);
+  const [compareOpen, setCompareOpen] = useState(false);
 
   useEffect(() => {
     setFilters((prev) => ({ ...prev, category: initialCategory }));
@@ -51,6 +56,22 @@ export function ShopPage({
         onInspect={onInspectProduct}
         onAddToCart={onAddToCart}
         onResetFilters={() => setFilters(DEFAULT_SHOP_FILTERS)}
+        compareItems={compareItems}
+        onToggleCompare={(product) => setCompareItems((prev) => toggleCompareProduct(prev, product))}
+      />
+
+      <CompareBar
+        items={compareItems}
+        onOpenModal={() => setCompareOpen(true)}
+        onRemoveItem={(item) => setCompareItems((prev) => toggleCompareProduct(prev, item))}
+        onClear={() => setCompareItems([])}
+      />
+
+      <CompareModal
+        open={compareOpen}
+        items={compareItems}
+        onClose={() => setCompareOpen(false)}
+        onAddToCart={onAddToCart}
       />
     </main>
   );
