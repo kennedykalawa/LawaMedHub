@@ -19,7 +19,7 @@
 ## Protected Admin Endpoints (`Authorization: Bearer <JWT>`)
 - `POST /api/auth/login`, `GET /api/auth/me`, `GET/POST/PATCH /api/auth/team`
 - `POST/DELETE /api/images`
-- `POST/PUT/DELETE /api/products`, `POST/DELETE /api/categories`
+- `POST/PUT/DELETE /api/products`, `GET /api/products/admin/low-stock`, `POST/DELETE /api/categories`
 - `GET/POST/PATCH/DELETE /api/discounts`
 - `GET /api/orders/admin`, `GET /api/orders/admin/:id`, `PATCH /api/orders/admin/:id/status`
 - `POST /api/orders/admin/:id/invoice` — Generate `Invoice-Receipt-Generator` payload
