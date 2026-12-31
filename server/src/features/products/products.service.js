@@ -53,3 +53,7 @@ export async function removeEquipment(id, repo = productsRepo) {
   }
   return { deleted: true };
 }
+
+export async function getLowStockAlerts(threshold = 5, repo = productsRepo) {
+  return repo.listLowStockProducts(threshold);
+}
