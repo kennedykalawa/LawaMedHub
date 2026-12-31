@@ -5,6 +5,7 @@ import { formatKsh } from '../../shared/storage.js';
 import { BulkTiersBox } from './BulkTiersBox.jsx';
 import { ProductReviewsBox } from './ProductReviewsBox.jsx';
 import { ProductSpecsTable } from './ProductSpecsTable.jsx';
+import { StockPill } from './StockPill.jsx';
 
 export function ProductModal({ product, onClose, onAddToCart }) {
   const [details, setDetails] = useState(product);
@@ -62,7 +63,7 @@ export function ProductModal({ product, onClose, onAddToCart }) {
               {details.description || 'Hospital-grade medical supply.'}
             </p>
 
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px' }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', flexWrap: 'wrap' }}>
               <strong style={{ fontSize: '1.35rem', color: 'var(--brand-blue)' }}>
                 {formatKsh(unitPrice)}
               </strong>
@@ -71,6 +72,7 @@ export function ProductModal({ product, onClose, onAddToCart }) {
                   {formatKsh(details.price)}
                 </span>
               )}
+              <StockPill stockQty={details.stock_qty} />
             </div>
 
             <BulkTiersBox tiers={details.bulk_tiers} />
