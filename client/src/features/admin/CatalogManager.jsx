@@ -4,10 +4,13 @@ import { AdminStatsBar } from './AdminStatsBar.jsx';
 import { CatalogEditModal } from './CatalogEditModal.jsx';
 import { CatalogForm } from './CatalogForm.jsx';
 import { CatalogTable } from './CatalogTable.jsx';
+import { LowStockBanner } from './LowStockBanner.jsx';
+import { filterLowStockProducts, sortByStockAsc } from './stock-alerts-filter.js';
 
 export function CatalogManager({ categories = [], token, onCatalogChanged }) {
   const [products, setProducts] = useState([]);
   const [editing, setEditing] = useState(null);
+  const [onlyLowStock, setOnlyLowStock] = useState(false);
 
   const load = async () => {
     const res = await apiRequest('/api/products?includeInactive=true', { token });
@@ -24,10 +27,19 @@ export function CatalogManager({ categories = [], token, onCatalogChanged }) {
     if (onCatalogChanged) onCatalogChanged();
   };
 
+  const displayedProducts = onlyLowStock
+    ? sortByStockAsc(filterLowStockProducts(products))
+    : products;
+
   return (
     <section className="admin-panel">
       <h2 style={{ fontSize: '1.2rem' }}>Equipment Catalog &amp; Offers</h2>
       <AdminStatsBar products={products} categories={categories} />
+      <LowStockBanner
+        products={products}
+        onlyLowStock={onlyLowStock}
+        onToggleOnlyLowStock={() => setOnlyLowStock((prev) => !prev)}
+      />
       <CatalogForm
         categories={categories}
         token={token}
@@ -36,7 +48,7 @@ export function CatalogManager({ categories = [], token, onCatalogChanged }) {
           if (onCatalogChanged) onCatalogChanged();
         }}
       />
-      <CatalogTable products={products} onEdit={setEditing} onDelete={handleDelete} />
+      <CatalogTable products={displayedProducts} onEdit={setEditing} onDelete={handleDelete} />
       <CatalogEditModal
         product={editing}
         token={token}
