@@ -9,6 +9,7 @@ test('protected admin routes reject unauthenticated requests with 401', async ()
 
   try {
     for (const path of [
+      '/api/products/admin/low-stock',
       '/api/auth/me',
       '/api/discounts',
       '/api/audit',
