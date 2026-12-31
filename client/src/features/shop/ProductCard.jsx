@@ -1,9 +1,10 @@
 import { getAssetUrl } from '../../shared/api-client.js';
 import { Package, ShoppingCart } from '../../shared/icons.jsx';
 import { formatKsh } from '../../shared/storage.js';
+import { getStockStatus } from '../admin/stock-alerts.js';
 import { DeliveryBadge } from './DeliveryBadge.jsx';
 
-export function ProductCard({ product, onInspect, onAddToCart }) {
+export function ProductCard({ product, onInspect, onAddToCart, onToggleCompare, isCompared = false }) {
   const hasOffer =
     product.discount_price !== null &&
     product.discount_price !== undefined &&
@@ -11,6 +12,7 @@ export function ProductCard({ product, onInspect, onAddToCart }) {
     Number(product.discount_price) < Number(product.price);
 
   const activePrice = hasOffer ? product.discount_price : product.price;
+  const stockStatus = getStockStatus(product.stock_qty);
 
   return (
     <article className="product-card">
@@ -39,7 +41,7 @@ export function ProductCard({ product, onInspect, onAddToCart }) {
           {product.name}
         </h3>
 
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
           <strong style={{ fontSize: '1.08rem', color: 'var(--brand-blue)' }}>
             {formatKsh(activePrice)}
           </strong>
@@ -48,9 +50,14 @@ export function ProductCard({ product, onInspect, onAddToCart }) {
               {formatKsh(product.price)}
             </span>
           )}
+          {stockStatus.level === 'low' && (
+            <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--status-warning)' }}>
+              Only {product.stock_qty} left
+            </span>
+          )}
         </div>
 
-        <div style={{ display: 'flex', gap: '8px', marginTop: 'auto', paddingTop: '8px' }}>
+        <div style={{ display: 'flex', gap: '6px', marginTop: 'auto', paddingTop: '8px', flexWrap: 'wrap' }}>
           <button
             type="button"
             className="btn-primary"
@@ -69,6 +76,15 @@ export function ProductCard({ product, onInspect, onAddToCart }) {
           >
             Specs
           </button>
+          {onToggleCompare && (
+            <button
+              type="button"
+              className={`cat-pill ${isCompared ? 'active' : ''}`}
+              onClick={() => onToggleCompare(product)}
+            >
+              {isCompared ? 'Comparing' : 'Compare'}
+            </button>
+          )}
         </div>
       </div>
     </article>
