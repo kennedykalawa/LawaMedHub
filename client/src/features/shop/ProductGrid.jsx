@@ -1,7 +1,15 @@
 import { EmptyState } from '../../shared/EmptyState.jsx';
 import { ProductCard } from './ProductCard.jsx';
 
-export function ProductGrid({ products = [], loading, onInspect, onAddToCart, onResetFilters }) {
+export function ProductGrid({
+  products = [],
+  loading,
+  onInspect,
+  onAddToCart,
+  onResetFilters,
+  compareItems = [],
+  onToggleCompare,
+}) {
   if (loading) {
     return <p style={{ color: 'var(--text-secondary)' }}>Loading medical equipment catalog...</p>;
   }
@@ -25,6 +33,8 @@ export function ProductGrid({ products = [], loading, onInspect, onAddToCart, on
           product={product}
           onInspect={onInspect}
           onAddToCart={onAddToCart}
+          onToggleCompare={onToggleCompare}
+          isCompared={compareItems.some((c) => c.id === product.id)}
         />
       ))}
     </section>
