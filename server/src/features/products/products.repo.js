@@ -161,3 +161,14 @@ export async function deleteProductById(id) {
   const { rowCount } = await pool.query(`DELETE FROM products WHERE id = $1`, [id]);
   return rowCount > 0;
 }
+
+export async function listLowStockProducts(threshold = 5) {
+  const { rows } = await pool.query(
+    `SELECT id, sku, name, stock_qty, handling_type
+     FROM products
+     WHERE is_active = TRUE AND stock_qty <= $1
+     ORDER BY stock_qty ASC, name ASC`,
+    [Number(threshold)]
+  );
+  return rows;
+}
